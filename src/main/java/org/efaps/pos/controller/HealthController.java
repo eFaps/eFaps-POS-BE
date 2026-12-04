@@ -18,6 +18,7 @@ package org.efaps.pos.controller;
 import org.efaps.pos.config.IApi;
 import org.efaps.pos.dto.HealthDto;
 import org.efaps.pos.dto.HealthStatus;
+import org.efaps.pos.service.MaintenanceService;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,6 +32,12 @@ public class HealthController
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public HealthDto getHealth()
     {
+        if (MaintenanceService.ACTIVE.get()) {
+            return HealthDto.builder()
+                            .withStatus(HealthStatus.MAINTENANCE)
+                            .build();
+        }
+
         return HealthDto.builder()
                         .withStatus(HealthStatus.GREEN)
                         .build();

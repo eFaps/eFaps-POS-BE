@@ -22,6 +22,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
+import org.springframework.boot.quartz.autoconfigure.SchedulerFactoryBeanCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -169,6 +170,12 @@ public class QuartzConfig
     {
         syncService = _syncService;
         this.monitoringService = monitoringService;
+    }
+
+    @Bean
+    public SchedulerFactoryBeanCustomizer schedulerCustomizer()
+    {
+        return factoryBean -> factoryBean.setAutoStartup(false);
     }
 
     @Bean
@@ -481,7 +488,6 @@ public class QuartzConfig
         stFactory.setRepeatInterval(Math.abs(syncProductsInterval) * 1000);
         return stFactory;
     }
-
 
     @Bean
     @ConditionalOnExpression(value = "#{${org.quartz.jobs.syncCategories.interval:0} > 0}")

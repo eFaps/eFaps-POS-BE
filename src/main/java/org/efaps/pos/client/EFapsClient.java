@@ -41,6 +41,7 @@ import org.efaps.pos.dto.InventoryEntryDto;
 import org.efaps.pos.dto.InvoiceDto;
 import org.efaps.pos.dto.LogEntryDto;
 import org.efaps.pos.dto.LoyaltyPointsBalanceDto;
+import org.efaps.pos.dto.MaintenanceResponseDto;
 import org.efaps.pos.dto.OrderDto;
 import org.efaps.pos.dto.PosDto;
 import org.efaps.pos.dto.PrinterDto;
@@ -953,6 +954,20 @@ public class EFapsClient
             } else {
                 LOG.error("Catched error during get for LoyaltyBalance", e);
             }
+        }
+        return ret;
+    }
+
+    public MaintenanceResponseDto getMaintenance()
+    {
+        MaintenanceResponseDto ret = null;
+        try {
+            ret = getRestClient().get()
+                            .uri(uriBuilder(getEFapsConfig().getMaintenancePath()))
+                            .retrieve()
+                            .body(MaintenanceResponseDto.class);
+        } catch (final RestClientException e) {
+            LOG.error("Catched error during retrieval of CreditNoteDto", e);
         }
         return ret;
     }

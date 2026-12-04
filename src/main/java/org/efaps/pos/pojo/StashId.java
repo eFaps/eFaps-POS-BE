@@ -42,7 +42,8 @@ public enum StashId
     POSFILESYNC("org.efaps.pos.sync.PosFile"),
     INVENTORYSYNC("org.efaps.pos.sync.Inventory"),
     REPORTTOBASESYNC("org.efaps.pos.sync.ReportToBase"),
-    PROPERTIESSYNC("org.efaps.pos.sync.Properties");
+    PROPERTIESSYNC("org.efaps.pos.sync.Properties"),
+    MAINTENANCEMODE("org.efaps.pos.MaintenanceMode");
 
     private final String key;
 

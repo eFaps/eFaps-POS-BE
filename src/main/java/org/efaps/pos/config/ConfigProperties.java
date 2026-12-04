@@ -407,6 +407,7 @@ public class ConfigProperties
         private String reportToBasePath;
         private String reportStartupPath;
         private String loyaltyPath;
+        private String maintenancePath;
 
         public String getLoyaltyPath()
         {
@@ -746,6 +747,16 @@ public class ConfigProperties
         public void setReportStartupPath(String reportStartupPath)
         {
             this.reportStartupPath = reportStartupPath;
+        }
+
+        public String getMaintenancePath()
+        {
+            return maintenancePath;
+        }
+
+        public void setMaintenancePath(String maintenancePath)
+        {
+            this.maintenancePath = maintenancePath;
         }
     }
 

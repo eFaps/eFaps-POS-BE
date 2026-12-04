@@ -19,6 +19,5 @@ package org.efaps.pos.dto;
 public enum HealthStatus
 {
     GREEN,
-    YELLOW,
-    RED
+    MAINTENANCE
 }

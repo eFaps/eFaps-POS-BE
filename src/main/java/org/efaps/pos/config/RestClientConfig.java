@@ -18,6 +18,7 @@ package org.efaps.pos.config;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
 
+import org.efaps.pos.service.MaintenanceService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.restclient.RestClientCustomizer;
@@ -31,15 +32,9 @@ public class RestClientConfig
 
     private static final Logger LOG = LoggerFactory.getLogger(RestClientConfig.class);
 
-    private final ConfigProperties configProperties;
-
-    public RestClientConfig(ConfigProperties configProperties)
-    {
-        this.configProperties = configProperties;
-    }
-
     @Bean
-    public RestClientCustomizer customizer()
+    public RestClientCustomizer customizer(final ConfigProperties configProperties,
+                                           final MaintenanceService maintenanceService)
     {
         return restClientBuilder -> {
             if (configProperties.getProxy() != null && configProperties.getProxy().getUri() != null) {
@@ -49,7 +44,8 @@ public class RestClientConfig
                 restClientBuilder.requestFactory(factory);
                 LOG.warn("Not completlty implemented!!!!");
             }
-            restClientBuilder.requestInterceptor(new ClientRequestLoggingInterceptor())
+            restClientBuilder.requestInterceptor(new MaintenanceInterceptor(maintenanceService))
+                            .requestInterceptor(new ClientRequestLoggingInterceptor())
                             .bufferContent((uri,
                                             httpMethod) -> true);
         };

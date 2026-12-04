@@ -70,6 +70,7 @@ efaps:
   updatePath: /api/pos/{identifier}/update
   storePath: /api/pos/{identifier}/store
   loyaltyPath: /api/pos/{identifier}/loyalty
+  maintenancePath: /api/pos/{identifier}/maintenance
 
 auth:
   user: Administrator
