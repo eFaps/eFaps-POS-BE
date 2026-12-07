@@ -25,6 +25,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
@@ -40,10 +41,11 @@ public class EnquiryClient
     private static final Logger LOG = LoggerFactory.getLogger(EnquiryClient.class);
 
     public EnquiryClient(final RestClient.Builder restClientBuilder,
+                         final MongoTemplate mongoTemplate,
                          final ConfigProperties config,
                          final SSOClient ssoClient)
     {
-        super(restClientBuilder, config, ssoClient, config.getEnquiry().getBaseUrl());
+        super(restClientBuilder, mongoTemplate, config, ssoClient, config.getEnquiry().getBaseUrl());
     }
 
     public DNIDto getDNI(final String number)

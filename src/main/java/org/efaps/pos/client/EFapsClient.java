@@ -15,18 +15,14 @@
  */
 package org.efaps.pos.client;
 
-import java.net.URI;
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 
 import org.efaps.pos.config.ConfigProperties;
-import org.efaps.pos.config.ConfigProperties.EFaps;
 import org.efaps.pos.dto.BalanceDto;
 import org.efaps.pos.dto.CategoryDto;
 import org.efaps.pos.dto.ContactDto;
@@ -61,7 +57,6 @@ import org.efaps.pos.dto.UpdateDto;
 import org.efaps.pos.dto.UserDto;
 import org.efaps.pos.dto.WarehouseDto;
 import org.efaps.pos.dto.WorkspaceDto;
-import org.efaps.pos.entity.Identifier;
 import org.efaps.pos.sso.SSOClient;
 import org.efaps.pos.util.IdentException;
 import org.efaps.promotionengine.promotion.Promotion;
@@ -78,9 +73,6 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
-import org.springframework.web.util.UriBuilder;
-import org.springframework.web.util.UriComponents;
-import org.springframework.web.util.UriComponentsBuilder;
 
 @Service
 public class EFapsClient
@@ -88,7 +80,6 @@ public class EFapsClient
 {
 
     private static final Logger LOG = LoggerFactory.getLogger(EFapsClient.class);
-    private final MongoTemplate mongoTemplate;
 
     @Autowired
     public EFapsClient(final RestClient.Builder restClientBuilder,
@@ -96,8 +87,7 @@ public class EFapsClient
                        final ConfigProperties _config,
                        final SSOClient _ssoClient)
     {
-        super(restClientBuilder, _config, _ssoClient, _config.getEFaps().getBaseUrl());
-        mongoTemplate = _mongoTemplate;
+        super(restClientBuilder, _mongoTemplate, _config, _ssoClient, _config.getEFaps().getBaseUrl());
     }
 
     public Map<String, String> getProperties()
@@ -971,67 +961,4 @@ public class EFapsClient
         }
         return ret;
     }
-
-    public String getIdentifier()
-    {
-        String ret = null;
-        final Identifier identifier = mongoTemplate.findById(Identifier.KEY, Identifier.class);
-        if (identifier == null) {
-            try {
-                final UriComponents uriComp = UriComponentsBuilder.fromUri(getEFapsConfig().getBaseUrl())
-                                .path(getEFapsConfig().getBackendPath())
-                                .path("/identifier")
-                                .build();
-
-                final String ident = getRestClient().get().uri(uriComp.toUri()).retrieve().body(String.class);
-                if (!ident.contains("deactivated")) {
-                    ret = ident;
-                    final Identifier newIdentifier = new Identifier()
-                                    .setId(Identifier.KEY)
-                                    .setCreated(LocalDateTime.now())
-                                    .setIdentifier(ident);
-                    mongoTemplate.save(newIdentifier);
-                }
-            } catch (final RestClientException e) {
-                LOG.error("Catched error during retrieval of identifier", e);
-            }
-        } else {
-            ret = identifier.getIdentifier();
-        }
-        return ret;
-    }
-
-    protected EFaps getEFapsConfig()
-    {
-        return getConfig().getEFaps();
-    }
-
-    public Function<UriBuilder, URI> uriBuilder(final String path)
-    {
-        return uriBuilder(path, null, new HashMap<>());
-    }
-
-    public Function<UriBuilder, URI> uriBuilder(final String path,
-                                                final MultiValueMap<String, String> params)
-    {
-        return uriBuilder(path, params, new HashMap<>());
-    }
-
-    public Function<UriBuilder, URI> uriBuilder(final String path,
-                                                final Map<String, Object> uriVariables)
-    {
-        return uriBuilder(path, null, uriVariables);
-    }
-
-    public Function<UriBuilder, URI> uriBuilder(final String path,
-                                                final MultiValueMap<String, String> params,
-                                                final Map<String, Object> uriVariables)
-    {
-        uriVariables.put("identifier", getIdentifier());
-        return uriBuilder -> uriBuilder
-                        .path(path)
-                        .queryParams(params)
-                        .build(uriVariables);
-    }
-
 }
