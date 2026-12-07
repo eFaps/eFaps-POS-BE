@@ -96,7 +96,7 @@ public class EFapsClient
                        final ConfigProperties _config,
                        final SSOClient _ssoClient)
     {
-        super(restClientBuilder, _config, _ssoClient);
+        super(restClientBuilder, _config, _ssoClient, _config.getEFaps().getBaseUrl());
         mongoTemplate = _mongoTemplate;
     }
 
@@ -1004,12 +1004,6 @@ public class EFapsClient
     protected EFaps getEFapsConfig()
     {
         return getConfig().getEFaps();
-    }
-
-    @Override
-    protected URI getBaseUrl()
-    {
-        return getEFapsConfig().getBaseUrl();
     }
 
     public Function<UriBuilder, URI> uriBuilder(final String path)

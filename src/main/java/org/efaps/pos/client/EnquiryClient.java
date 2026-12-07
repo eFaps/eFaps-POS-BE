@@ -15,8 +15,6 @@
  */
 package org.efaps.pos.client;
 
-import java.net.URI;
-
 import org.efaps.pos.config.ConfigProperties;
 import org.efaps.pos.dto.DNIDto;
 import org.efaps.pos.dto.DistrictDto;
@@ -45,7 +43,7 @@ public class EnquiryClient
                          final ConfigProperties config,
                          final SSOClient ssoClient)
     {
-        super(restClientBuilder, config, ssoClient);
+        super(restClientBuilder, config, ssoClient, config.getEnquiry().getBaseUrl());
     }
 
     public DNIDto getDNI(final String number)
@@ -126,11 +124,5 @@ public class EnquiryClient
             LOG.error("Catched error during retrieval of DistrictDto", e);
         }
         return ret;
-    }
-
-    @Override
-    protected URI getBaseUrl()
-    {
-        return getConfig().getEnquiry().getBaseUrl();
     }
 }

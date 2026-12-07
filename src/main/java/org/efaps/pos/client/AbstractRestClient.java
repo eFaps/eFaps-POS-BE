@@ -52,19 +52,17 @@ public abstract class AbstractRestClient
 
     public AbstractRestClient(final RestClient.Builder restClientBuilder,
                               final ConfigProperties config,
-                              final SSOClient ssoClient)
+                              final SSOClient ssoClient,
+                              final URI baseUrl)
     {
         this.config = config;
         this.ssoClient = ssoClient;
         restClient = restClientBuilder
                         .clone()
-                        .baseUrl(getBaseUrl())
+                        .baseUrl(baseUrl)
                         .requestInitializer(getRequestInitializer())
                         .build();
-
     }
-
-    protected abstract URI getBaseUrl();
 
     protected ClientHttpRequestInitializer getRequestInitializer()
     {
