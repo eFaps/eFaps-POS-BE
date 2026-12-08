@@ -34,6 +34,8 @@ public class PosOrderDto
 
     private final String orderOptionKey;
 
+    private final Integer guests;
+
     public PosOrderDto(final Builder builder)
     {
         super(builder);
@@ -42,6 +44,7 @@ public class PosOrderDto
         this.payableOid = builder.payableOid;
         this.shoutout = builder.shoutout;
         this.orderOptionKey = builder.orderOptionKey;
+        this.guests = builder.guests;
     }
 
     public PosSpotDto getSpot()
@@ -69,6 +72,11 @@ public class PosOrderDto
         return orderOptionKey;
     }
 
+    public Integer getGuests()
+    {
+        return guests;
+    }
+
     public static Builder builder()
     {
         return new Builder();
@@ -83,6 +91,7 @@ public class PosOrderDto
         private String payableOid;
         private String shoutout;
         private String orderOptionKey;
+        private Integer guests;
 
         public Builder withSpot(final PosSpotDto _spot)
         {
@@ -120,6 +129,11 @@ public class PosOrderDto
             return this;
         }
 
+        public Builder withGuests(final Integer guests)
+        {
+            this.guests = guests;
+            return this;
+        }
 
         public PosOrderDto build()
         {

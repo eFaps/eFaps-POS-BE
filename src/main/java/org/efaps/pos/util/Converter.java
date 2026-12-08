@@ -279,7 +279,8 @@ public final class Converter
                         .setPayableOid(dto.getPayableOid())
                         .setOrderOptionKey(dto.getOrderOptionKey())
                         .setDiscount(dto.getDiscount() == null ? null : toEntity(dto.getDiscount()))
-                        .setShoutout(dto.getShoutout());
+                        .setShoutout(dto.getShoutout())
+                        .setGuests(dto.getGuests());
     }
 
     public static Spot toEntity(final PosSpotDto _dto)
@@ -1159,6 +1160,7 @@ public final class Converter
                                         : entity.getEmployeeRelations().stream().map(Converter::toDto)
                                                         .collect(Collectors.toSet()))
                         .withOrderOptionKey(entity.getOrderOptionKey())
+                        .withGuests(entity.getGuests())
                         .build();
     }
 
@@ -1439,6 +1441,7 @@ public final class Converter
                                                         .collect(Collectors.toSet()))
                         .withOrderOptionKey(entity.getOrderOptionKey())
                         .withShoutout(entity.getShoutout())
+                        .withGuests(entity.getGuests())
                         .withExtension(extension)
                         .build();
     }
@@ -2293,6 +2296,7 @@ public final class Converter
                                         : entity.getEmployeeRelations().stream().map(Converter::toDto)
                                                         .collect(Collectors.toSet()))
                         .withOrderOptionKey(entity.getOrderOptionKey())
+                        .withGuests(entity.getGuests())
                         .build();
     }
 }

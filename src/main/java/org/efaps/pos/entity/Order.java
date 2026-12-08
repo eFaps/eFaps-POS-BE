@@ -27,6 +27,7 @@ public class Order
     private String payableOid;
     private String shoutout;
     private String orderOptionKey;
+    private Integer guests;
 
     public Spot getSpot()
     {
@@ -69,6 +70,17 @@ public class Order
     public Order setOrderOptionKey(final String orderOptionKey)
     {
         this.orderOptionKey = orderOptionKey;
+        return this;
+    }
+
+    public Integer getGuests()
+    {
+        return guests;
+    }
+
+    public Order setGuests(final Integer guests)
+    {
+        this.guests = guests;
         return this;
     }
 }
