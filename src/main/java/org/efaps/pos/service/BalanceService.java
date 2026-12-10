@@ -28,6 +28,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.MultiValuedMap;
 import org.apache.commons.collections4.multimap.ArrayListValuedHashMap;
+import org.apache.commons.lang3.BooleanUtils;
 import org.efaps.pos.client.EFapsClient;
 import org.efaps.pos.dto.BalanceDto;
 import org.efaps.pos.dto.BalanceStatus;
@@ -72,6 +73,7 @@ public class BalanceService
     private final BalanceRepository balanceRepository;
     private final CashEntryRepository cashEntryRepository;
     private final EFapsClient eFapsClient;
+    private final ConfigService configService;
     private final SequenceService sequenceService;
     private final DocumentHelperService documentHelperService;
     private final CollectorService collectorService;
@@ -83,6 +85,7 @@ public class BalanceService
                           final BalanceRepository balanceRepository,
                           final CashEntryRepository cashEntryRepository,
                           final EFapsClient eFapsClient,
+                          final ConfigService configService,
                           final SequenceService sequenceService,
                           final DocumentHelperService documentHelperService,
                           final CollectorService collectorService,
@@ -94,6 +97,7 @@ public class BalanceService
         this.balanceRepository = balanceRepository;
         this.cashEntryRepository = cashEntryRepository;
         this.eFapsClient = eFapsClient;
+        this.configService = configService;
         this.sequenceService = sequenceService;
         this.collectorService = collectorService;
         this.documentHelperService = documentHelperService;
@@ -185,6 +189,8 @@ public class BalanceService
         final BalanceSummaryDetailDto ticketDetail = getDetail(tickets);
         final BalanceSummaryDetailDto creditNoteDetail = getDetail(creditNotes);
 
+        final var guests = evalGuests(all);
+
         return BalanceSummaryDto.builder()
                         .withUser(user)
                         .withCashEntries(cashEntries)
@@ -195,7 +201,26 @@ public class BalanceService
                         .withCreditNoteDetail(creditNoteDetail)
                         .withBalance(Converter.toBalanceDto(balance))
                         .withPaymentDetails(detailed ? getPaymentDetail(all) : null)
+                        .withGuests(guests)
                         .build();
+    }
+
+    protected int evalGuests(List<AbstractPayableDocument<?>> payables)
+    {
+        var totalGuests = 0;
+        final var active = BooleanUtils.toBoolean(configService.getSystemConfig(ConfigService.GUESTS_ACTIVATE));
+        if (active) {
+            for (final var payable : payables) {
+                final var orderOpt = documentHelperService.getOrder4Payable(payable);
+                if (orderOpt.isPresent()) {
+                    final var guests = orderOpt.get().getGuests();
+                    if (guests != null) {
+                        totalGuests = totalGuests + guests;
+                    }
+                }
+            }
+        }
+        return totalGuests;
     }
 
     protected BalanceSummaryDetailDto getDetail(final Collection<? extends AbstractPayableDocument<?>> payable)

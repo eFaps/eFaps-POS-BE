@@ -20,6 +20,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
+
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 @JsonDeserialize(builder = BalanceSummaryDto.Builder.class)
@@ -35,6 +36,7 @@ public class BalanceSummaryDto
     private final BalanceSummaryDetailDto ticketDetail;
     private final BalanceSummaryDetailDto creditNoteDetail;
     private final List<BalanceSummaryPaymentsDto> paymentDetails;
+    private final Integer guests;
 
     private BalanceSummaryDto(Builder builder)
     {
@@ -47,6 +49,7 @@ public class BalanceSummaryDto
         this.ticketDetail = builder.ticketDetail;
         this.creditNoteDetail = builder.creditNoteDetail;
         this.paymentDetails = builder.paymentDetails;
+        this.guests = builder.guests;
     }
 
     public BalanceDto getBalance()
@@ -95,6 +98,12 @@ public class BalanceSummaryDto
         return paymentDetails;
     }
 
+    @JsonInclude(Include.NON_NULL)
+    public Integer getGuests()
+    {
+        return guests;
+    }
+
     public static Builder builder()
     {
         return new Builder();
@@ -112,6 +121,7 @@ public class BalanceSummaryDto
         private BalanceSummaryDetailDto ticketDetail;
         private BalanceSummaryDetailDto creditNoteDetail;
         private List<BalanceSummaryPaymentsDto> paymentDetails = Collections.emptyList();
+        private Integer guests;
 
         private Builder()
         {
@@ -168,6 +178,12 @@ public class BalanceSummaryDto
         public Builder withPaymentDetails(List<BalanceSummaryPaymentsDto> paymentDetails)
         {
             this.paymentDetails = paymentDetails;
+            return this;
+        }
+
+        public Builder withGuests(Integer guests)
+        {
+            this.guests = guests;
             return this;
         }
 
