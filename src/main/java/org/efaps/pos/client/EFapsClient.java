@@ -255,7 +255,7 @@ public class EFapsClient
                 params.put("productOid", List.of(productOids));
             }
             ret = getRestClient().get()
-                            .uri(uriBuilder(getEFapsConfig().getPrinterPath(), params))
+                            .uri(uriBuilder(getEFapsConfig().getInventoryPath(), params))
                             .retrieve()
                             .body(new ParameterizedTypeReference<List<InventoryEntryDto>>()
                             {
