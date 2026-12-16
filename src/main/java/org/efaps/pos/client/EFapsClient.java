@@ -349,12 +349,11 @@ public class EFapsClient
     {
         ContactDto ret = null;
         try {
-            final var uriVariables = new HashMap<String, String>();
+            final var uriVariables = new HashMap<String, Object>();
             uriVariables.put("oid", oid);
 
             ret = getRestClient().get()
-                            .uri(uriBuilder(getEFapsConfig().getContactPath() + "/{oid}", null,
-                                            new HashMap<>(Map.of("oid", oid))))
+                            .uri(uriBuilder(getEFapsConfig().getContactPath() + "/{oid}", null, uriVariables))
                             .retrieve()
                             .body(ContactDto.class);
 
@@ -606,11 +605,11 @@ public class EFapsClient
     {
         ContactDto ret = contact;
         try {
-            final var uriVariables = new HashMap<String, String>();
+            final var uriVariables = new HashMap<String, Object>();
             uriVariables.put("oid", contact.getOid());
 
             ret = getRestClient().put()
-                            .uri(uriBuilder(getEFapsConfig().getContactPath() + "/{oid}"))
+                            .uri(uriBuilder(getEFapsConfig().getContactPath() + "/{oid}", null, uriVariables))
                             .body(contact)
                             .retrieve()
                             .body(ContactDto.class);
